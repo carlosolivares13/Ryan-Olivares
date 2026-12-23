@@ -1,0 +1,80 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Registro · Proyecto Éter</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#contenido-principal">Saltar al contenido principal</a>
+
+    <div class="page">
+      <header>
+        <h1>Registro diario y solicitud de información</h1>
+        <nav aria-label="Principal">
+          <ul class="nav-list">
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="solicitud.html" aria-current="page">Registrar día / Solicitar info</a></li>
+          </ul>
+        </nav>
+      </header>
+
+      <main id="contenido-principal">
+        <section class="card">
+          <h2>Completa tu registro</h2>
+          <p class="notice">Todos los campos marcados como obligatorios se validan antes de enviar.</p>
+
+          <form id="solicitud-form" action="/solicitud" method="post" novalidate>
+            <label for="correo">Correo (obligatorio)</label>
+            <p id="correo-ayuda" class="field-help">Usaremos esta dirección para responder sobre el taller.</p>
+            <input id="correo" name="correo" type="email" required
+                   autocomplete="email" aria-describedby="correo-ayuda correo-error">
+            <p id="correo-error" class="field-error" role="alert"></p>
+
+            <label for="semestre">Semestre actual (obligatorio)</label>
+            <select id="semestre" name="semestre" required aria-describedby="semestre-error">
+              <option value="">Selecciona una opción...</option>
+              <option value="1.er - 2.º semestre">1.er - 2.º semestre</option>
+              <option value="3.er - 4.º semestre">3.er - 4.º semestre</option>
+              <option value="5.º - 6.º semestre">5.º - 6.º semestre</option>
+              <option value="7.º semestre o más">7.º semestre o más</option>
+            </select>
+            <p id="semestre-error" class="field-error" role="alert"></p>
+
+            <label for="sueno">Horas de sueño hoy (obligatorio)</label>
+            <p id="sueno-ayuda" class="field-help">Escribe un número entre 0 y 24.</p>
+            <input id="sueno" name="sueno" type="number" min="0" max="24" step="0.5" required
+                   aria-describedby="sueno-ayuda sueno-error">
+            <p id="sueno-error" class="field-error" role="alert"></p>
+
+            <label for="transporte">Tiempo de transporte en minutos (obligatorio)</label>
+            <p id="transporte-ayuda" class="field-help">Tiempo aproximado de ida y vuelta (0 a 600 min).</p>
+            <input id="transporte" name="transporte" type="number" min="0" max="600" required
+                   aria-describedby="transporte-ayuda transporte-error">
+            <p id="transporte-error" class="field-error" role="alert"></p>
+
+            <label for="nota">Tareas, profesores y estado del día (obligatorio)</label>
+            <p id="nota-ayuda" class="field-help">Anota brevemente tus pendientes o cómo te sentiste hoy.</p>
+            <textarea id="nota" name="nota" rows="4" required
+                      aria-describedby="nota-ayuda nota-error"></textarea>
+            <p id="nota-error" class="field-error" role="alert"></p>
+
+            <button type="submit">Solicitar información y validar registro</button>
+          </form>
+
+          <div id="estado-formulario" class="status-message" role="status" aria-live="polite" hidden></div>
+
+          <div class="actions">
+            <a href="index.html">&larr; Volver al inicio</a>
+          </div>
+        </section>
+      </main>
+
+      <footer>
+        <p>&copy; 2026 Ryan · Proyecto Éter con Iquiti.</p>
+      </footer>
+    </div>
+  </body>
+</html>
