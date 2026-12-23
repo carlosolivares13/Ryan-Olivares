@@ -1,2 +1,2 @@
-# Ryan-Olivares
+# proyecto éter
 Proyecto Éter
